@@ -1,0 +1,60 @@
+body {
+    font-family: sans-serif;
+    width: 220px;
+    padding: 10px;
+    text-align: center;
+  }
+  
+  h3 {
+    margin: 10px 0 5px;
+    font-size: 14px;
+  }
+  
+  .color-options {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+  }
+  
+  .color-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  
+  .color-box:hover {
+    transform: scale(1.1);
+  }
+  
+  .color-box.selected {
+    border-color: #007bff;
+  }
+  
+  #label-input {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  button {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    margin-top: 5px;
+  }
+  
+  button:hover {
+    background-color: #e0e0e0;
+  }
+  
+  #backup-button {
+    margin-top: 15px;
+  }

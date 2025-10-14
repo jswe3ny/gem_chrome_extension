@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gemini Organizer</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --border-color: #dee2e6;
+      --text-color: #212529;
+      --button-bg: #e9ecef;
+      --button-hover-bg: #ced4da;
+    }
+    body {
+      font-family: system-ui, sans-serif;
+      width: 280px;
+      padding: 16px;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+    h3 { margin: 0 0 12px 0; font-size: 16px; font-weight: 600; text-align: center; }
+    .section {
+      margin-bottom: 12px;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: #fff;
+    }
+    .color-options { display: flex; justify-content: space-around; gap: 10px; }
+    .color-box, .filter-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .color-box:hover, .filter-box:hover { transform: scale(1.1); }
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--button-bg);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    button:hover { background-color: var(--button-hover-bg); }
+    #filter-dropdown { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-color); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="section">
+    <h3>Apply Theme</h3>
+    <div class="color-options apply-theme-controls">
+      <div class="color-box" style="background-color:#ff1744;" data-theme="neonRed"></div>
+      <div class="color-box" style="background-color:#00e676;" data-theme="neonGreen"></div>
+      <div class="color-box" style="background-color:#2979ff;" data-theme="neonBlue"></div>
+      <div class="color-box" style="background-color:#d500f9;" data-theme="neonPurple"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <button id="filter-menu-button">Filter by Theme ▼</button>
+    <div id="filter-dropdown" class="hidden">
+      <div class="color-options">
+        <div class="filter-box" style="background-color:#ff1744;" data-theme="neonRed"></div>
+        <div class="filter-box" style="background-color:#00e676;" data-theme="neonGreen"></div>
+        <div class="filter-box" style="background-color:#2979ff;" data-theme="neonBlue"></div>
+        <div class="filter-box" style="background-color:#d500f9;" data-theme="neonPurple"></div>
+      </div>
+      <button id="show-all-button">Show All</button>
+    </div>
+  </div>
+
+  <button id="clear-all-button">Clear All Colors</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
