@@ -3,81 +3,83 @@
 <head>
   <title>Gemini Organizer</title>
   <style>
+    /* Your existing CSS is great, no changes needed here */
     :root {
-      --bg-color: #f8f9fa;
-      --border-color: #dee2e6;
-      --text-color: #212529;
-      --button-bg: #e9ecef;
-      --button-hover-bg: #ced4da;
+      --bg-color: #f1f3f5; --border-color: #dee2e6; --text-color: #212529;
+      --accent-color: #007bff; --card-bg: #ffffff; --input-bg: #f8f9fa;
     }
     body {
       font-family: system-ui, sans-serif;
-      width: 280px;
-      padding: 16px;
-      background-color: var(--bg-color);
-      color: var(--text-color);
+      width: 360px; margin: 0;
+      background-color: var(--bg-color); color: var(--text-color);
     }
-    h3 { margin: 0 0 12px 0; font-size: 16px; font-weight: 600; text-align: center; }
-    .section {
-      margin-bottom: 12px;
-      padding: 16px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      background-color: #fff;
+    .header { padding: 16px; background-color: var(--accent-color); color: white; text-align: center; }
+    .header h1 { margin: 0; font-size: 18px; }
+    .tabs { display: flex; }
+    .tab-button {
+      flex: 1; padding: 12px; font-size: 14px; font-weight: 600;
+      border: none; background-color: #e9ecef; cursor: pointer;
+      border-bottom: 3px solid transparent;
     }
-    .color-options { display: flex; justify-content: space-around; gap: 10px; }
-    .color-box, .filter-box {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: all 0.2s ease;
+    .tab-button.active { background-color: var(--card-bg); border-bottom-color: var(--accent-color); }
+    .tab-content { padding: 20px; background-color: var(--card-bg); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .color-item {
+      display: flex; align-items: center; padding: 10px;
+      border-radius: 8px; border: 1px solid var(--border-color);
+      cursor: pointer; transition: box-shadow 0.2s ease;
     }
-    .color-box:hover, .filter-box:hover { transform: scale(1.1); }
-    button {
-      width: 100%;
-      margin-top: 12px;
-      padding: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background-color: var(--button-bg);
-      cursor: pointer;
-      transition: background-color 0.2s ease;
+    .color-item:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .color-box { width: 30px; height: 30px; border-radius: 50%; margin-right: 12px; }
+    .color-label { font-size: 14px; font-weight: 500; }
+    .add-new-form {
+      margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color);
+      display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center;
     }
-    button:hover { background-color: var(--button-hover-bg); }
-    #filter-dropdown { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-color); }
-    .hidden { display: none; }
+    input[type="text"], input[type="color"] {
+      padding: 8px; border: 1px solid var(--border-color);
+      border-radius: 6px; background-color: var(--input-bg);
+    }
+    input[type="color"] { padding: 4px; min-width: 40px; }
+    #add-new-button {
+      padding: 9px 16px; font-weight: 600; background-color: var(--accent-color);
+      color: white; border: none; border-radius: 6px; cursor: pointer;
+    }
+    .action-button { /* A new style for our buttons */
+        width:100%; margin-top: 12px; padding: 10px; font-weight: 600;
+        border: none; border-radius: 6px; cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <div class="section">
-    <h3>Apply Theme</h3>
-    <div class="color-options apply-theme-controls">
-      <div class="color-box" style="background-color:#ff1744;" data-theme="neonRed"></div>
-      <div class="color-box" style="background-color:#00e676;" data-theme="neonGreen"></div>
-      <div class="color-box" style="background-color:#2979ff;" data-theme="neonBlue"></div>
-      <div class="color-box" style="background-color:#d500f9;" data-theme="neonPurple"></div>
-    </div>
+  <div class="header"><h1>Gemini Organizer</h1></div>
+  <div class="tabs">
+    <button class="tab-button active" data-tab="apply">Apply</button>
+    <button class="tab-button" data-tab="filter">Filter</button>
+    <button class="tab-button" data-tab="add">Add New</button>
   </div>
 
-  <div class="section">
-    <button id="filter-menu-button">Filter by Theme ▼</button>
-    <div id="filter-dropdown" class="hidden">
-      <div class="color-options">
-        <div class="filter-box" style="background-color:#ff1744;" data-theme="neonRed"></div>
-        <div class="filter-box" style="background-color:#00e676;" data-theme="neonGreen"></div>
-        <div class="filter-box" style="background-color:#2979ff;" data-theme="neonBlue"></div>
-        <div class="filter-box" style="background-color:#d500f9;" data-theme="neonPurple"></div>
-      </div>
-      <button id="show-all-button">Show All</button>
+  <div class="tab-content">
+    <div id="apply" class="tab-panel active"><div id="apply-grid" class="color-grid"></div></div>
+    
+    <div id="filter" class="tab-panel">
+      <div id="filter-grid" class="color-grid"></div>
+      <button id="show-all-button" class="action-button" style="background-color: #6c757d; color: white;">Show All Chats</button>
+      <button id="clear-all-button" class="action-button" style="background-color: #dc3545; color: white;">Clear All Assignments</button>
+    </div>
+
+    <div id="add" class="tab-panel">
+        <h3>Create a New Category</h3>
+        <div class="add-new-form">
+          <input type="text" id="new-label-input" placeholder="Category Name">
+          <input type="color" id="new-color-input" value="#ff1744">
+          <button id="add-new-button">Add</button>
+          <button id="reset-defaults-button" class="action-button" style="background-color: #ffc107; margin-top: 30px;">Reset to Defaults</button>
+        </div>
     </div>
   </div>
-
-  <button id="clear-all-button">Clear All Colors</button>
-
   <script src="popup.js"></script>
 </body>
 </html>
